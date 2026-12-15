@@ -1,4 +1,4 @@
-const isISIN = id => /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(id);
+const isISIN = id => /^(?:[A-Z]{2}[A-Z0-9]{9}[0-9]|N[0-9]{4,6})$/.test(id);
 function stable(x) {
   if (!x || typeof x !== 'object') return JSON.stringify(x);
   if (Array.isArray(x)) return '['+x.map(stable).join(',')+']';
